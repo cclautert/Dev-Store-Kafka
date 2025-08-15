@@ -3,37 +3,41 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using static DevStore.WebAPI.Core.DatabaseFlavor.ProviderConfiguration;
 
-namespace DevStore.WebAPI.Core.DatabaseFlavor;
-
-public static class ProviderSelector
+namespace DevStore.WebAPI.Core.DatabaseFlavor
 {
-    public static IServiceCollection ConfigureProviderForContext<TContext>(
-        this IServiceCollection services,
-        (DatabaseType, string) options) where TContext : DbContext
+    public static class ProviderSelector
     {
-        var (database, connString) = options;
-        return database switch
+        public static IServiceCollection ConfigureProviderForContext<TContext>(
+            this IServiceCollection services,
+            (DatabaseType, string) options) where TContext : DbContext
         {
-            DatabaseType.SqlServer => services.PersistStore<TContext>(Build(connString).With().SqlServer),
-            DatabaseType.MySql => services.PersistStore<TContext>(Build(connString).With().MySql),
-            DatabaseType.Postgre => services.PersistStore<TContext>(Build(connString).With().Postgre),
-            DatabaseType.Sqlite => services.PersistStore<TContext>(Build(connString).With().Sqlite),
+            var (database, connString) = options;
+            Build(connString);
+            return database switch
+            {
+                DatabaseType.SqlServer => services.PersistStore<TContext>(With.SqlServer),
+                DatabaseType.MySql => services.PersistStore<TContext>(With.MySql),
+                DatabaseType.Postgre => services.PersistStore<TContext>(With.Postgre),
+                DatabaseType.Sqlite => services.PersistStore<TContext>(With.Sqlite),
 
-            _ => throw new ArgumentOutOfRangeException(nameof(database), database, null)
-        };
-    }
+                _ => throw new ArgumentOutOfRangeException(nameof(database), database, null)
+            };
+        }
 
-    public static Action<DbContextOptionsBuilder> WithProviderAutoSelection((DatabaseType, string) options)
-    {
-        var (database, connString) = options;
-        return database switch
+        public static Action<DbContextOptionsBuilder> WithProviderAutoSelection((DatabaseType, string) options)
         {
-            DatabaseType.SqlServer => Build(connString).With().SqlServer,
-            DatabaseType.MySql => Build(connString).With().MySql,
-            DatabaseType.Postgre => Build(connString).With().Postgre,
-            DatabaseType.Sqlite => Build(connString).With().Sqlite,
+            var (database, connString) = options;
+            Build(connString);
+            return database switch
+            {
+                DatabaseType.SqlServer => With.SqlServer,
+                DatabaseType.MySql => With.MySql,
+                DatabaseType.Postgre => With.Postgre,
+                DatabaseType.Sqlite => With.Sqlite,
 
-            _ => throw new ArgumentOutOfRangeException(nameof(database), database, null)
-        };
+                _ => throw new ArgumentOutOfRangeException(nameof(database), database, null)
+            };
+        }
+        
     }
 }

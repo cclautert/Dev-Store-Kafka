@@ -1,25 +1,49 @@
-﻿using DevStore.ShoppingCart.API.Data;
-using DevStore.ShoppingCart.API.Services.gRPC;
+﻿using DevStore.ShoppingCart.API.Services.gRPC;
+using DevStore.WebAPI.Core.DatabaseFlavor;
+using static DevStore.WebAPI.Core.DatabaseFlavor.ProviderConfiguration;
+using DevStore.ShoppingCart.API.Data;
 using DevStore.WebAPI.Core.Configuration;
 
-namespace DevStore.ShoppingCart.API.Configuration;
-
-public static class ApiConfig
+namespace DevStore.ShoppingCart.API.Configuration
 {
-    public static void AddApiConfiguration(this IServiceCollection services, IConfiguration configuration)
+    public static class ApiConfig
     {
-        services.AddApiCoreConfiguration(configuration)
-            .WithDbContext<ShoppingCartContext>(configuration)
-            .AddGrpc();
-    }
+        public static void AddApiConfiguration(this IServiceCollection services, IConfiguration configuration)
+        {
+            services.ConfigureProviderForContext<ShoppingCartContext>(DetectDatabase(configuration));
 
-    public static void UseApiConfiguration(this WebApplication app, IWebHostEnvironment env)
-    {
-        app.UseApiCoreConfiguration(env);
+            services.AddGrpc();
 
-        app.UseAuthentication();
-        app.UseAuthorization();
+            services.AddCors(options =>
+            {
+                options.AddPolicy("Total",
+                    builder =>
+                        builder
+                            .AllowAnyOrigin()
+                            .AllowAnyMethod()
+                            .AllowAnyHeader());
+            });
 
-        app.MapGrpcService<ShoppingCartGrpcService>().RequireCors("Total");
+            services.AddGenericHealthCheck();
+        }
+
+        public static void UseApiConfiguration(this WebApplication app, IWebHostEnvironment env)
+        {
+            if (env.IsDevelopment())
+            {
+                app.UseDeveloperExceptionPage();
+            }
+
+            app.UseHttpsRedirection();
+
+            app.UseCors("Total");
+
+            app.UseAuthentication();
+            app.UseAuthorization();
+
+            app.MapGrpcService<ShoppingCartGrpcService>().RequireCors("Total");
+
+            app.UseGenericHealthCheck("/healthz");
+        }
     }
 }

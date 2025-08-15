@@ -1,53 +1,55 @@
 ﻿using Microsoft.OpenApi.Models;
 
-namespace DevStore.ShoppingCart.API.Configuration;
-
-public static class SwaggerConfig
+namespace DevStore.ShoppingCart.API.Configuration
 {
-    public static void AddSwaggerConfiguration(this IServiceCollection services)
+    public static class SwaggerConfig
     {
-        services.AddEndpointsApiExplorer();
-
-        services.AddSwaggerGen(c =>
+        public static void AddSwaggerConfiguration(this IServiceCollection services)
         {
-            c.SwaggerDoc("v1", new OpenApiInfo
-            {
-                Title = "DevStore Enterprise Shopping Cart API",
-                Description = "This API is part of online course ASP.NET Core Enterprise Applications.",
-                Contact = new OpenApiContact { Name = "Eduardo Pires", Email = "contato@desenvolvedor.io" },
-                License = new OpenApiLicense { Name = "MIT", Url = new Uri("https://opensource.org/Licenses/MIT") }
-            });
+            services.AddEndpointsApiExplorer();
 
-            c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+            services.AddSwaggerGen(c =>
             {
-                Description = "Add you JWT token: Bearer {token}",
-                Name = "Authorization",
-                Scheme = "Bearer",
-                BearerFormat = "JWT",
-                In = ParameterLocation.Header,
-                Type = SecuritySchemeType.ApiKey
-            });
-
-            c.AddSecurityRequirement(new OpenApiSecurityRequirement
-            {
+                c.SwaggerDoc("v1", new OpenApiInfo()
                 {
-                    new OpenApiSecurityScheme
-                    {
-                        Reference = new OpenApiReference
-                        {
-                            Type = ReferenceType.SecurityScheme,
-                            Id = "Bearer"
-                        }
-                    },
-                    new string[] { }
-                }
-            });
-        });
-    }
+                    Title = "DevStore Enterprise Shopping Cart API",
+                    Description = "This API is part of online course ASP.NET Core Enterprise Applications.",
+                    Contact = new OpenApiContact() { Name = "Eduardo Pires", Email = "contato@desenvolvedor.io" },
+                    License = new OpenApiLicense() { Name = "MIT", Url = new Uri("https://opensource.org/Licenses/MIT") }
+                });
 
-    public static void UseSwaggerConfiguration(this WebApplication app)
-    {
-        app.UseSwagger();
-        app.UseSwaggerUI();
+                c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+                {
+                    Description = "Add you JWT token: Bearer {token}",
+                    Name = "Authorization",
+                    Scheme = "Bearer",
+                    BearerFormat = "JWT",
+                    In = ParameterLocation.Header,
+                    Type = SecuritySchemeType.ApiKey
+                });
+
+                c.AddSecurityRequirement(new OpenApiSecurityRequirement
+                {
+                    {
+                        new OpenApiSecurityScheme
+                        {
+                            Reference = new OpenApiReference
+                            {
+                                Type = ReferenceType.SecurityScheme,
+                                Id = "Bearer"
+                            }
+                        },
+                        new string[] {}
+                    }
+                });
+
+            });
+        }
+
+        public static void UseSwaggerConfiguration(this WebApplication app)
+        {
+            app.UseSwagger();
+            app.UseSwaggerUI();
+        }
     }
 }

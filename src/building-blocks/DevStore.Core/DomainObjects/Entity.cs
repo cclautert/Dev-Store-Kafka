@@ -1,71 +1,75 @@
+﻿using DevStore.Core.Messages;
 using System;
 using System.Collections.Generic;
-using DevStore.Core.Messages;
 
-namespace DevStore.Core.DomainObjects;
-
-public abstract class Entity
+namespace DevStore.Core.DomainObjects
 {
-    private List<Event> _events;
-
-    protected Entity()
+    public abstract class Entity
     {
-        Id = Guid.NewGuid();
-    }
+        public Guid Id { get; set; }
 
-    public Guid Id { get; set; }
-    public IReadOnlyCollection<Event> Notificacoes => _events?.AsReadOnly();
+        protected Entity()
+        {
+            Id = Guid.NewGuid();
+        }
 
-    public void AddEvent(Event @event)
-    {
-        _events ??= new List<Event>();
-        _events.Add(@event);
-    }
+        private List<Event> _events;
+        public IReadOnlyCollection<Event> Notificacoes => _events?.AsReadOnly();
 
-    public void RemoveEvent(Event eventItem)
-    {
-        _events?.Remove(eventItem);
-    }
+        public void AddEvent(Event @event)
+        {
+            _events ??= new List<Event>();
+            _events.Add(@event);
+        }
 
-    public void ClearEvents()
-    {
-        _events?.Clear();
-    }
+        public void RemoveEvent(Event eventItem)
+        {
+            _events?.Remove(eventItem);
+        }
 
+        public void ClearEvents()
+        {
+            _events?.Clear();
+        }
 
-    public override bool Equals(object obj)
-    {
-        var compareTo = obj as Entity;
+        #region Comparisons
 
-        if (ReferenceEquals(this, compareTo)) return true;
-        if (ReferenceEquals(null, compareTo)) return false;
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as Entity;
 
-        return Id.Equals(compareTo.Id);
-    }
+            if (ReferenceEquals(this, compareTo)) return true;
+            if (ReferenceEquals(null, compareTo)) return false;
 
-    public static bool operator ==(Entity a, Entity b)
-    {
-        if (ReferenceEquals(a, null) && ReferenceEquals(b, null))
-            return true;
+            return Id.Equals(compareTo.Id);
+        }
 
-        if (ReferenceEquals(a, null) || ReferenceEquals(b, null))
-            return false;
+        public static bool operator ==(Entity a, Entity b)
+        {
+            if (ReferenceEquals(a, null) && ReferenceEquals(b, null))
+                return true;
 
-        return a.Equals(b);
-    }
+            if (ReferenceEquals(a, null) || ReferenceEquals(b, null))
+                return false;
 
-    public static bool operator !=(Entity a, Entity b)
-    {
-        return !(a == b);
-    }
+            return a.Equals(b);
+        }
 
-    public override int GetHashCode()
-    {
-        return GetType().GetHashCode() * 907 + Id.GetHashCode();
-    }
+        public static bool operator !=(Entity a, Entity b)
+        {
+            return !(a == b);
+        }
 
-    public override string ToString()
-    {
-        return $"{GetType().Name} [Id={Id}]";
+        public override int GetHashCode()
+        {
+            return (GetType().GetHashCode() * 907) + Id.GetHashCode();
+        }
+
+        public override string ToString()
+        {
+            return $"{GetType().Name} [Id={Id}]";
+        }
+
+        #endregion
     }
 }

@@ -2,9 +2,8 @@
 
 public enum DatabaseType
 {
-    None,
     SqlServer,
     MySql,
     Postgre,
-    Sqlite
+    Sqlite,
 }

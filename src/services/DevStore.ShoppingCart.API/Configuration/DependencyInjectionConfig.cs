@@ -1,15 +1,16 @@
 ﻿using DevStore.ShoppingCart.API.Data;
 using DevStore.WebAPI.Core.User;
 
-namespace DevStore.ShoppingCart.API.Configuration;
-
-public static class DependencyInjectionConfig
+namespace DevStore.ShoppingCart.API.Configuration
 {
-    public static void RegisterServices(this IServiceCollection services)
+    public static class DependencyInjectionConfig
     {
-        services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
-        services.AddScoped<IAspNetUser, AspNetUser>();
-        services.AddScoped<ShoppingCartContext>();
-        services.AddScoped<ShoppingCart>();
+        public static void RegisterServices(this IServiceCollection services)
+        {
+            services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
+            services.AddScoped<IAspNetUser, AspNetUser>();
+            services.AddScoped<ShoppingCartContext>();
+            services.AddScoped<ShoppingCart>();            
+        }
     }
 }
