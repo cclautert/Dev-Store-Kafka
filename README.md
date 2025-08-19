@@ -3,7 +3,7 @@
     <img alt="logo" src="https://user-images.githubusercontent.com/5068797/161364257-0c1d81f6-62ac-4192-93f8-836b4ce0fd06.png#gh-dark-mode-only" />
 </p>
 
-# DevStore - A microservices e-commerce reference application built with ASP.NET 6
+# DevStore - A microservices e-commerce reference application built with ASP.NET 9
 
 A real-world reference application powered by [desenvolvedor.io](https://desenvolvedor.io/) <img alt="Brasil" src="https://user-images.githubusercontent.com/5068797/161345649-c7184fdc-2bc3-42a9-8fb6-6ffee9c8f9c2.png" width="20" height="14" /> implementing the most common and used technologies to share with the technical community the best way to develop full and complex applications with .NET
 
@@ -28,7 +28,7 @@ Check this online courses at [desenvolvedor.io](https://desenvolvedor.io) (only 
 
 ## Technologies / Components implemented
 
-- .NET 6
+- .NET 9
     - ASP.NET MVC Core
     - ASP.NET WebApi
     - ASP.NET Minimal API
@@ -40,7 +40,7 @@ Check this online courses at [desenvolvedor.io](https://desenvolvedor.io) (only 
     - Entity Framework Core 6
 
 - Components / Services
-    - RabbitMQ
+    - Kafka
     - EasyNetQ
     - Refit 
     - Polly
